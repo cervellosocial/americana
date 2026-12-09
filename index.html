@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#061d30">
+<title>Final Point · Resultados Americana</title>
+<style>
+:root{--navy:#061d30;--navy2:#092b43;--lime:#c8f000;--paper:#f5f2e9;--muted:#91a5b5;--line:rgba(255,255,255,.13);--g1:#c8f000;--g2:#45b9e8;--g3:#edaa62}
+*{box-sizing:border-box}body{margin:0;padding:24px 15px 50px;background:var(--navy);color:var(--paper);font-family:Arial,Helvetica,sans-serif}
+.container{max-width:1120px;margin:auto}header{border-bottom:1px solid var(--line);padding:10px 0 24px;margin-bottom:24px}
+.eyebrow{color:var(--lime);font-size:11px;font-weight:800;letter-spacing:3px;margin-bottom:12px}
+h1{font-size:clamp(28px,5vw,43px);line-height:1;margin:0 0 10px;font-weight:900;letter-spacing:-1px}h1 span,.section-title span{color:var(--lime)}
+.subtitle{color:var(--muted);font-size:14px;line-height:1.6}
+.info{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}.tag{background:var(--navy2);border:1px solid var(--line);padding:9px 12px;border-radius:5px;font-size:12px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.tab{background:var(--navy2);color:var(--paper);border:1px solid var(--line);padding:12px 17px;border-radius:5px;font-weight:800;cursor:pointer}.tab.active{background:var(--lime);color:var(--navy);border-color:var(--lime)}
+.section-title{font-size:18px;font-weight:900;text-transform:uppercase;margin:27px 0 14px}
+.panel{background:var(--navy2);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:18px}
+.panel-head{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.panel-head strong{font-size:14px;text-transform:uppercase}.hint{font-size:11px;color:var(--muted)}
+.matches{padding:5px 15px}.match{display:grid;grid-template-columns:minmax(0,1fr) 170px minmax(0,1fr);align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.match:last-child{border:0}
+.player{font-size:13px;font-weight:700}.player:last-child{text-align:right}.vs{text-align:center;color:var(--muted);font-size:10px;font-weight:bold}
+select{width:100%;background:#061d30;color:var(--paper);border:1px solid rgba(255,255,255,.2);padding:10px;border-radius:5px;font-size:12px}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:620px;font-size:12px}th,td{padding:11px 9px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}th{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}td.name{text-align:left;font-weight:800}tr:last-child td{border-bottom:0}.rank{color:var(--lime);font-weight:900}.qualified{background:rgba(200,240,0,.06)}
+.note{padding:15px 17px;margin:18px 0;background:rgba(0,0,0,.13);border-left:3px solid var(--lime);color:var(--muted);font-size:12px;line-height:1.7}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}.btn{background:var(--navy2);border:1px solid var(--line);color:var(--paper);padding:10px 13px;border-radius:5px;font-size:12px;font-weight:800;cursor:pointer}.btn.primary{background:var(--lime);color:var(--navy);border-color:var(--lime)}.btn.danger{border-color:#b65b5b;color:#ffb5b5}
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;padding:14px}.rule{background:rgba(0,0,0,.13);border:1px solid var(--line);border-radius:5px;padding:11px}.rule b{display:block;color:var(--lime);font-size:17px;margin-bottom:4px}.rule small{color:var(--muted);font-size:11px}
+footer{text-align:center;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
+@media(max-width:650px){body{padding:18px 10px 35px}.match{grid-template-columns:minmax(0,1fr) 118px minmax(0,1fr);gap:6px}.player{font-size:11px}.rules{grid-template-columns:repeat(2,1fr)}.matches{padding:4px 10px}}
+@media print{body{background:white;color:#061d30}.panel,.tag,.rule{background:white;color:#061d30;border-color:#ccc}.tabs,.actions,.hint{display:none}.player,td.name{color:#061d30}th{color:#555}.note{color:#444}.tab{display:none}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+ <div class="eyebrow">FINAL POINT · CLUB TENNIS CERVELLÓ</div>
+ <h1>AMERICANA <span>INDIVIDUAL</span></h1>
+ <div class="subtitle">Control de resultados · Fase de liga · Clasificación automática por grupos</div>
+ <div class="info"><div class="tag">🎾 3 grupos independientes</div><div class="tag">🏆 15 participantes</div><div class="tag">📊 Puntuación automática</div></div>
+</header>
+<h2 class="section-title">01 / <span>Seleccionar grupo</span></h2>
+<div class="tabs" id="tabs"></div>
+<div class="panel">
+ <div class="panel-head"><strong id="groupTitle">Grupo 1 · Resultados</strong><span class="hint">Selecciona el resultado de cada enfrentamiento</span></div>
+ <div class="matches" id="matches"></div>
+</div>
+<h2 class="section-title">02 / <span>Clasificación</span></h2>
+<div class="panel">
+ <div class="panel-head"><strong id="tableTitle">Grupo 1 · Clasificación</strong><span class="hint">Se actualiza al introducir resultados</span></div>
+ <div class="table-wrap"><table>
+  <thead><tr><th>#</th><th style="text-align:left">Jugador</th><th>Pts</th><th>PG</th><th>PP</th><th>TB +</th><th>TB −</th><th>Dif.</th><th>Jugados</th></tr></thead>
+  <tbody id="standings"></tbody>
+ </table></div>
+</div>
+<div class="note"><b style="color:var(--paper)">Criterios de clasificación, en este orden:</b><br>
+1. Mayor puntuación total. Si dos jugadores empatan a puntos, prevalece el enfrentamiento directo.<br>
+2. Mayor número de partidos ganados.<br>
+3. Mayor diferencia entre tie-breaks ganados y perdidos.<br>
+4. Mayor número total de tie-breaks ganados.<br>
+5. Si persiste el empate, se resolverá mediante sorteo.<br><br>
+<b style="color:var(--paper)">Puntuación por partido:</b> victoria 2-0 = 3 puntos; victoria 2-1 = 3 puntos; derrota 1-2 = 2 puntos; derrota 0-2 = 1 punto.</div>
+<div class="actions">
+ <button class="btn primary" onclick="exportData()">EXPORTAR RESULTADOS</button>
+ <button class="btn" onclick="document.getElementById('importFile').click()">IMPORTAR RESULTADOS</button>
+ <button class="btn" onclick="window.print()">IMPRIMIR CLASIFICACIÓN</button>
+ <button class="btn danger" onclick="clearGroup()">BORRAR RESULTADOS DEL GRUPO</button>
+ <input id="importFile" type="file" accept="application/json,.json" hidden>
+</div>
+<div class="note">Los resultados se guardan automáticamente en este navegador. Para conservarlos en otro dispositivo o navegador, utiliza <b style="color:var(--paper)">Exportar resultados</b> y después importa el archivo JSON.</div>
+<footer>FINAL POINT · TENNIS TOURNAMENT MANAGEMENT · 2026</footer>
+</div>
+<script>
+const groups={
+ 1:["Esther","Dani Álvarez","Joan Agudo Ramon","Elena Martínez","Jordi Garrido Galbas"],
+ 2:["Axel Villar","Marc Cano","Guille (Guillermo)","Óscar Mogollón","Ernest Clerich"],
+ 3:["Dani Cejas","Adriana","Jose María Cano Serrano","Mario Flo Partagas","Pol Cejas"]
+};
+const colors={1:"var(--g1)",2:"var(--g2)",3:"var(--g3)"};
+let active=1;
+let results=JSON.parse(localStorage.getItem("finalPointResults")||'{"1":{},"2":{},"3":{}}');
+function pairsFor(group){const p=groups[group],a=[];for(let i=0;i<p.length;i++)for(let j=i+1;j<p.length;j++)a.push({id:`${i}-${j}`,i,j});return a}
+function save(){localStorage.setItem("finalPointResults",JSON.stringify(results))}
+function render(){
+ document.getElementById("tabs").innerHTML=Object.keys(groups).map(g=>`<button class="tab ${+g===active?'active':''}" onclick="setGroup(${g})" style="${+g===active?`border-color:${colors[g]}`:''}">GRUPO ${g}</button>`).join("");
+ document.getElementById("groupTitle").textContent=`Grupo ${active} · Resultados`;
+ document.getElementById("tableTitle").textContent=`Grupo ${active} · Clasificación`;
+ document.getElementById("matches").innerHTML=pairsFor(active).map(({id,i,j})=>{
+  const val=results[active][id]||"";
+  return `<div class="match"><div class="player">${groups[active][i]}</div><div class="vs"><select aria-label="Resultado ${groups[active][i]} contra ${groups[active][j]}" onchange="setResult('${id}',this.value)"><option value="">Pendiente</option><option value="20" ${val==="20"?"selected":""}>${groups[active][i]} gana 2-0</option><option value="21" ${val==="21"?"selected":""}>${groups[active][i]} gana 2-1</option><option value="12" ${val==="12"?"selected":""}>${groups[active][j]} gana 2-1</option><option value="02" ${val==="02"?"selected":""}>${groups[active][j]} gana 2-0</option></select></div><div class="player">${groups[active][j]}</div></div>`;
+ }).join("");
+ renderTable();
+}
+function setGroup(g){active=g;render()}
+function setResult(id,value){if(value)results[active][id]=value;else delete results[active][id];save();renderTable()}
+function calc(g){
+ const s=groups[g].map((name,i)=>({name,i,pts:0,w:0,l:0,for:0,against:0,played:0,opponents:{}}));
+ pairsFor(g).forEach(({id,i,j})=>{
+  const r=results[g][id];if(!r)return;
+  const a=s[i],b=s[j];let aw,bw,at,bt;
+  if(r==="20"){aw=2;bw=0;at=2;bt=0}
+  if(r==="21"){aw=2;bw=1;at=2;bt=1}
+  if(r==="12"){aw=1;bw=2;at=1;bt=2}
+  if(r==="02"){aw=0;bw=2;at=0;bt=2}
+  a.played++;b.played++;a.for+=at;a.against+=bt;b.for+=bt;b.against+=at;
+  if(aw>bw){a.w++;b.l++;a.pts+=3;b.pts+=(bw===1?2:1)}
+  else{b.w++;a.l++;b.pts+=3;a.pts+=(aw===1?2:1)}
+  a.opponents[j]={pts:aw>bw?3:(aw===1?2:1),won:aw>bw};
+  b.opponents[i]={pts:bw>aw?3:(bw===1?2:1),won:bw>aw};
+ });
+ return s;
+}
+function renderTable(){
+ const s=calc(active);
+ // Sort by points, then direct encounter for a two-player points tie, then the stated aggregate criteria.
+ s.sort((a,b)=>{
+  if(b.pts!==a.pts)return b.pts-a.pts;
+  if(s.length && s.filter(x=>x.pts===a.pts).length===2){
+   const h=a.opponents[b.i],k=b.opponents[a.i];
+   if(h&&k&&h.won!==k.won)return h.won?-1:1;
+  }
+  if(b.w!==a.w)return b.w-a.w;
+  if((b.for-b.against)!==(a.for-a.against))return (b.for-b.against)-(a.for-a.against);
+  if(b.for!==a.for)return b.for-a.for;
+  return 0;
+ });
+ document.getElementById("standings").innerHTML=s.map((p,n)=>`<tr><td class="rank">${n+1}</td><td class="name">${p.name}</td><td><b>${p.pts}</b></td><td>${p.w}</td><td>${p.l}</td><td>${p.for}</td><td>${p.against}</td><td>${p.for-p.against>0?"+":""}${p.for-p.against}</td><td>${p.played}/4</td></tr>`).join("");
+}
+function clearGroup(){if(!confirm(`¿Borrar todos los resultados del Grupo ${active}?`))return;results[active]={};save();render()}
+function exportData(){const blob=new Blob([JSON.stringify({app:"Final Point Americana",version:1,results},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="resultados-americana-final-point.json";a.click();URL.revokeObjectURL(a.href)}
+document.getElementById("importFile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d.results||![1,2,3].every(g=>d.results[g]&&typeof d.results[g]==="object"))throw Error();results=d.results;save();render();alert("Resultados importados correctamente.")}catch{alert("No se ha podido importar: el archivo no tiene el formato esperado.")}e.target.value=""});
+render();
+</script>
+</body></html>
