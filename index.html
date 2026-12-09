@@ -18,16 +18,17 @@ h1{font-size:clamp(28px,5vw,43px);line-height:1;margin:0 0 10px;font-weight:900;
 .panel{background:var(--navy2);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:18px}
 .panel-head{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .panel-head strong{font-size:14px;text-transform:uppercase}.hint{font-size:11px;color:var(--muted)}
-.matches{padding:5px 15px}.match{display:grid;grid-template-columns:minmax(0,1fr) 170px minmax(0,1fr);align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.match:last-child{border:0}
+.matches{padding:5px 15px}.matchwrap{border-bottom:1px solid var(--line)}.matchwrap:last-child{border:0}.match{display:grid;grid-template-columns:minmax(0,1fr) 170px minmax(0,1fr);align-items:center;gap:10px;padding:12px 0}
+.tbs{display:flex;gap:8px 16px;flex-wrap:wrap;justify-content:center;align-items:center;padding:0 0 13px}.tbs small{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.5px}.tb{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);font-weight:700}.tb input{width:46px;background:#061d30;color:var(--paper);border:1px solid rgba(255,255,255,.2);padding:7px 4px;border-radius:5px;font-size:12px;text-align:center}.tb em{font-style:normal}
 .player{font-size:13px;font-weight:700}.player:last-child{text-align:right}.vs{text-align:center;color:var(--muted);font-size:10px;font-weight:bold}
 select{width:100%;background:#061d30;color:var(--paper);border:1px solid rgba(255,255,255,.2);padding:10px;border-radius:5px;font-size:12px}
-.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:620px;font-size:12px}th,td{padding:11px 9px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}th{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}td.name{text-align:left;font-weight:800}tr:last-child td{border-bottom:0}.rank{color:var(--lime);font-weight:900}.qualified{background:rgba(200,240,0,.06)}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:700px;font-size:12px}th,td{padding:11px 9px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}th{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}td.name{text-align:left;font-weight:800}tr:last-child td{border-bottom:0}.rank{color:var(--lime);font-weight:900}.qualified{background:rgba(200,240,0,.06)}
 .note{padding:15px 17px;margin:18px 0;background:rgba(0,0,0,.13);border-left:3px solid var(--lime);color:var(--muted);font-size:12px;line-height:1.7}
 .actions{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}.btn{background:var(--navy2);border:1px solid var(--line);color:var(--paper);padding:10px 13px;border-radius:5px;font-size:12px;font-weight:800;cursor:pointer}.btn.primary{background:var(--lime);color:var(--navy);border-color:var(--lime)}.btn.danger{border-color:#b65b5b;color:#ffb5b5}
 .rules{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;padding:14px}.rule{background:rgba(0,0,0,.13);border:1px solid var(--line);border-radius:5px;padding:11px}.rule b{display:block;color:var(--lime);font-size:17px;margin-bottom:4px}.rule small{color:var(--muted);font-size:11px}
 footer{text-align:center;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
 @media(max-width:650px){body{padding:18px 10px 35px}.match{grid-template-columns:minmax(0,1fr) 118px minmax(0,1fr);gap:6px}.player{font-size:11px}.rules{grid-template-columns:repeat(2,1fr)}.matches{padding:4px 10px}}
-@media print{body{background:white;color:#061d30}.panel,.tag,.rule{background:white;color:#061d30;border-color:#ccc}.tabs,.actions,.hint{display:none}.player,td.name{color:#061d30}th{color:#555}.note{color:#444}.tab{display:none}}
+@media print{body{background:white;color:#061d30}.panel,.tag,.rule{background:white;color:#061d30;border-color:#ccc}.tabs,.actions,.hint,.tbs{display:none}.player,td.name{color:#061d30}th{color:#555}.note{color:#444}.tab{display:none}}
 </style>
 </head>
 <body>
@@ -48,7 +49,7 @@ footer{text-align:center;color:var(--muted);font-size:10px;letter-spacing:2px;ma
 <div class="panel">
  <div class="panel-head"><strong id="tableTitle">Grupo 1 · Clasificación</strong><span class="hint">Se actualiza al introducir resultados</span></div>
  <div class="table-wrap"><table>
-  <thead><tr><th>#</th><th style="text-align:left">Jugador</th><th>Pts</th><th>PG</th><th>PP</th><th>TB +</th><th>TB −</th><th>Dif.</th><th>Jugados</th></tr></thead>
+  <thead><tr><th>#</th><th style="text-align:left">Jugador</th><th>Pts</th><th>PG</th><th>PP</th><th>TB +</th><th>TB −</th><th>Dif.</th><th>Pts perd.</th><th>Jugados</th></tr></thead>
   <tbody id="standings"></tbody>
  </table></div>
 </div>
@@ -57,8 +58,9 @@ footer{text-align:center;color:var(--muted);font-size:10px;letter-spacing:2px;ma
 2. Mayor número de partidos ganados.<br>
 3. Mayor diferencia entre tie-breaks ganados y perdidos.<br>
 4. Mayor número total de tie-breaks ganados.<br>
-5. Si persiste el empate, se resolverá mediante sorteo.<br><br>
-<b style="color:var(--paper)">Puntuación por partido:</b> victoria 2-0 = 3 puntos; victoria 2-1 = 3 puntos; derrota 1-2 = 2 puntos; derrota 0-2 = 1 punto.</div>
+5. Menor número de puntos perdidos en los tie-breaks a lo largo de toda la liga (solo se aplica si ambos jugadores tienen introducidos los puntos de todos sus tie-breaks).<br>
+6. Si persiste el empate, se resolverá mediante sorteo.<br><br>
+<b style="color:var(--paper)">Puntuación por partido:</b> victoria 2-0 = 3 puntos; victoria 2-1 = 3 puntos; derrota 1-2 = 2 puntos; derrota 0-2 = 1 punto.<br><b style="color:var(--paper)">Pts perd.:</b> suma de los puntos que han ganado los rivales en todos los tie-breaks. El asterisco (*) indica que faltan puntos de algún tie-break por introducir.</div>
 <div class="actions">
  <button class="btn primary" onclick="exportData()">EXPORTAR RESULTADOS</button>
  <button class="btn" onclick="document.getElementById('importFile').click()">IMPORTAR RESULTADOS</button>
@@ -78,22 +80,36 @@ const groups={
 const colors={1:"var(--g1)",2:"var(--g2)",3:"var(--g3)"};
 let active=1;
 let results=JSON.parse(localStorage.getItem("finalPointResults")||'{"1":{},"2":{},"3":{}}');
+let scores=JSON.parse(localStorage.getItem("finalPointScores")||'{"1":{},"2":{},"3":{}}');
+function tbCount(r){return (r==="20"||r==="02")?2:3}
 function pairsFor(group){const p=groups[group],a=[];for(let i=0;i<p.length;i++)for(let j=i+1;j<p.length;j++)a.push({id:`${i}-${j}`,i,j});return a}
-function save(){localStorage.setItem("finalPointResults",JSON.stringify(results))}
+function save(){localStorage.setItem("finalPointResults",JSON.stringify(results));localStorage.setItem("finalPointScores",JSON.stringify(scores))}
 function render(){
  document.getElementById("tabs").innerHTML=Object.keys(groups).map(g=>`<button class="tab ${+g===active?'active':''}" onclick="setGroup(${g})" style="${+g===active?`border-color:${colors[g]}`:''}">GRUPO ${g}</button>`).join("");
  document.getElementById("groupTitle").textContent=`Grupo ${active} · Resultados`;
  document.getElementById("tableTitle").textContent=`Grupo ${active} · Clasificación`;
  document.getElementById("matches").innerHTML=pairsFor(active).map(({id,i,j})=>{
   const val=results[active][id]||"";
-  return `<div class="match"><div class="player">${groups[active][i]}</div><div class="vs"><select aria-label="Resultado ${groups[active][i]} contra ${groups[active][j]}" onchange="setResult('${id}',this.value)"><option value="">Pendiente</option><option value="20" ${val==="20"?"selected":""}>${groups[active][i]} gana 2-0</option><option value="21" ${val==="21"?"selected":""}>${groups[active][i]} gana 2-1</option><option value="12" ${val==="12"?"selected":""}>${groups[active][j]} gana 2-1</option><option value="02" ${val==="02"?"selected":""}>${groups[active][j]} gana 2-0</option></select></div><div class="player">${groups[active][j]}</div></div>`;
+  const sc=scores[active][id]||[];
+  let tbs="";
+  if(val){
+   tbs='<div class="tbs"><small>Puntos de cada tie-break (opcional)</small>'+Array.from({length:tbCount(val)},(_,k)=>{const x=sc[k]||[];
+    return `<div class="tb"><span>TB${k+1}</span><input type="number" min="0" max="99" inputmode="numeric" value="${x[0]??""}" aria-label="Puntos de ${groups[active][i]} en el tie-break ${k+1}" oninput="setScore('${id}',${k},0,this.value)"><em>-</em><input type="number" min="0" max="99" inputmode="numeric" value="${x[1]??""}" aria-label="Puntos de ${groups[active][j]} en el tie-break ${k+1}" oninput="setScore('${id}',${k},1,this.value)"></div>`}).join("")+'</div>';
+  }
+  return `<div class="matchwrap"><div class="match"><div class="player">${groups[active][i]}</div><div class="vs"><select aria-label="Resultado ${groups[active][i]} contra ${groups[active][j]}" onchange="setResult('${id}',this.value)"><option value="">Pendiente</option><option value="20" ${val==="20"?"selected":""}>${groups[active][i]} gana 2-0</option><option value="21" ${val==="21"?"selected":""}>${groups[active][i]} gana 2-1</option><option value="12" ${val==="12"?"selected":""}>${groups[active][j]} gana 2-1</option><option value="02" ${val==="02"?"selected":""}>${groups[active][j]} gana 2-0</option></select></div><div class="player">${groups[active][j]}</div></div>${tbs}</div>`;
  }).join("");
  renderTable();
 }
 function setGroup(g){active=g;render()}
-function setResult(id,value){if(value)results[active][id]=value;else delete results[active][id];save();renderTable()}
+function setResult(id,value){if(value)results[active][id]=value;else delete results[active][id];save();render()}
+function setScore(id,k,side,value){
+ const row=scores[active][id]=scores[active][id]||[[null,null],[null,null],[null,null]];
+ const n=parseInt(value,10);
+ row[k][side]=(value===""||isNaN(n)||n<0)?null:n;
+ save();renderTable();
+}
 function calc(g){
- const s=groups[g].map((name,i)=>({name,i,pts:0,w:0,l:0,for:0,against:0,played:0,opponents:{}}));
+ const s=groups[g].map((name,i)=>({name,i,pts:0,w:0,l:0,for:0,against:0,played:0,lost:0,incomplete:false,opponents:{}}));
  pairsFor(g).forEach(({id,i,j})=>{
   const r=results[g][id];if(!r)return;
   const a=s[i],b=s[j];let aw,bw,at,bt;
@@ -101,6 +117,12 @@ function calc(g){
   if(r==="21"){aw=2;bw=1;at=2;bt=1}
   if(r==="12"){aw=1;bw=2;at=1;bt=2}
   if(r==="02"){aw=0;bw=2;at=0;bt=2}
+  const sc=scores[g][id]||[];
+  for(let k=0;k<tbCount(r);k++){
+   const x=sc[k];
+   if(x&&Number.isInteger(x[0])&&Number.isInteger(x[1])){a.lost+=x[1];b.lost+=x[0]}
+   else{a.incomplete=true;b.incomplete=true}
+  }
   a.played++;b.played++;a.for+=at;a.against+=bt;b.for+=bt;b.against+=at;
   if(aw>bw){a.w++;b.l++;a.pts+=3;b.pts+=(bw===1?2:1)}
   else{b.w++;a.l++;b.pts+=3;a.pts+=(aw===1?2:1)}
@@ -112,6 +134,7 @@ function calc(g){
 function renderTable(){
  const s=calc(active);
  // Sort by points, then direct encounter for a two-player points tie, then the stated aggregate criteria.
+ // Last criterion: fewer points lost across all tie-breaks (only if both players have complete data).
  s.sort((a,b)=>{
   if(b.pts!==a.pts)return b.pts-a.pts;
   if(s.length && s.filter(x=>x.pts===a.pts).length===2){
@@ -121,13 +144,14 @@ function renderTable(){
   if(b.w!==a.w)return b.w-a.w;
   if((b.for-b.against)!==(a.for-a.against))return (b.for-b.against)-(a.for-a.against);
   if(b.for!==a.for)return b.for-a.for;
+  if(!a.incomplete&&!b.incomplete&&a.lost!==b.lost)return a.lost-b.lost;
   return 0;
  });
- document.getElementById("standings").innerHTML=s.map((p,n)=>`<tr><td class="rank">${n+1}</td><td class="name">${p.name}</td><td><b>${p.pts}</b></td><td>${p.w}</td><td>${p.l}</td><td>${p.for}</td><td>${p.against}</td><td>${p.for-p.against>0?"+":""}${p.for-p.against}</td><td>${p.played}/4</td></tr>`).join("");
+ document.getElementById("standings").innerHTML=s.map((p,n)=>`<tr><td class="rank">${n+1}</td><td class="name">${p.name}</td><td><b>${p.pts}</b></td><td>${p.w}</td><td>${p.l}</td><td>${p.for}</td><td>${p.against}</td><td>${p.for-p.against>0?"+":""}${p.for-p.against}</td><td>${p.lost}${p.incomplete?"*":""}</td><td>${p.played}/4</td></tr>`).join("");
 }
-function clearGroup(){if(!confirm(`¿Borrar todos los resultados del Grupo ${active}?`))return;results[active]={};save();render()}
-function exportData(){const blob=new Blob([JSON.stringify({app:"Final Point Americana",version:1,results},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="resultados-americana-final-point.json";a.click();URL.revokeObjectURL(a.href)}
-document.getElementById("importFile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d.results||![1,2,3].every(g=>d.results[g]&&typeof d.results[g]==="object"))throw Error();results=d.results;save();render();alert("Resultados importados correctamente.")}catch{alert("No se ha podido importar: el archivo no tiene el formato esperado.")}e.target.value=""});
+function clearGroup(){if(!confirm(`¿Borrar todos los resultados del Grupo ${active}?`))return;results[active]={};scores[active]={};save();render()}
+function exportData(){const blob=new Blob([JSON.stringify({app:"Final Point Americana",version:2,results,scores},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="resultados-americana-final-point.json";a.click();URL.revokeObjectURL(a.href)}
+document.getElementById("importFile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d.results||![1,2,3].every(g=>d.results[g]&&typeof d.results[g]==="object"))throw Error();results=d.results;scores=(d.scores&&typeof d.scores==="object")?d.scores:{1:{},2:{},3:{}};[1,2,3].forEach(g=>{if(!scores[g]||typeof scores[g]!=="object")scores[g]={}});save();render();alert("Resultados importados correctamente.")}catch{alert("No se ha podido importar: el archivo no tiene el formato esperado.")}e.target.value=""});
 render();
 </script>
 </body></html>
